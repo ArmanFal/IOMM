@@ -1,0 +1,13 @@
+CREATE TABLE facility_data (
+
+	id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+	name VARCHAR(50) NOT NULL 
+);
+
+CREATE TABLE facility_equipment_data (
+	id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+	name VARCHAR(100) NOT NULL
+);
+
+INSERT INTO facility_data (name)
+VALUES ('_Test_')
