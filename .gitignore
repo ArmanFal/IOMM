@@ -1,0 +1,12 @@
+# Angular
+node_modules/
+.angular/
+dist/
+
+# .NET
+bin/
+obj/
+
+# IDE
+.idea/
+.vs/
