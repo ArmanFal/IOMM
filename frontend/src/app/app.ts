@@ -13,6 +13,32 @@ import { inject } from '@angular/core';
 export class App {
   protected readonly title = signal('frontend');
   private http = inject(HttpClient);
+
+  workOrder = {
+    facilityID: 1,
+    assignedByid: 1,
+    assignedtoid: 1,
+    priority: 'Medium',
+    status: 'Assigned',
+    description: 'Inspect conveyor belt for fault'
+  };
+
+  getAllEmployeeNames(): void {
+    this.http.get('http://localhost:5120/test/employees/names',
+      {}).subscribe(response => {
+        console.log(response);
+    })
+  }
+  createWorkOrder(): void {
+    this.http.post(
+      'http://localhost:5120/test/workorders',
+      this.workOrder
+    ).subscribe(response => {
+      console.log(response);
+    });
+  }
+
+  // Backend port is http://localhost:5120
   constructor() {
     this.http.get('http://localhost:5120/api/test', {
       responseType: 'text'

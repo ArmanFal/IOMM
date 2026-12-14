@@ -58,7 +58,14 @@ app.MapGet("/api/employees", async (IommDbContext db) =>
 {
     return await db.EmployeeData.ToListAsync();
 });
-app.MapGet("test/workorders", () => "Work Orders Place Holder.");
+app.MapPost("test/workorders", () =>
+{
+    return Results.Ok(new { message = "work Order request recieved" });
+});
+app.MapGet("/test/employees/names", async (IommDbContext db) =>
+{
+    return await db.EmployeeData.Select(employee => employee.Name).ToListAsync();
+});
 
 app.Run();
 
