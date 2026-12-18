@@ -29,6 +29,26 @@ export class App {
         console.log(response);
     })
   }
+
+  workOrders: unknown[] = [];
+
+  GetAllWorkOrder(): void
+  {
+    this.http
+      .get<unknown[]>('http://localhost:5120/api/workorder/retrieve')
+      .subscribe(data => this.getAllWorkOrders(data));
+  }
+
+  private getAllWorkOrders(data: unknown[]): void {
+    this.workOrders = data;
+
+    if (data.length === 0) {
+      console.log("No Orders were found!");
+    } else {
+      console.log("Hi");
+    }
+  }
+
   createWorkOrder(): void {
     this.http.post(
       'http://localhost:5120/test/workorders',

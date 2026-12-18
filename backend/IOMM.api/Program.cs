@@ -1,11 +1,12 @@
 using Npgsql;
 using Microsoft.EntityFrameworkCore;
 using IOMM.api.Data;
+using IOMM.api.Endpoints;
 using IOMM.api.Models;
 using IOMM.api.Models.Enums;
 
 var builder = WebApplication.CreateBuilder(args);
-var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? "Host=host.docker.internal;Port=5432;Database=IOMM-MainDataBase;Username=postgres;Password=IOMMSTRONGPASSWORD";
 
 // Later to be moved into ENUM mapping configuration
 builder.Services.AddDbContext<IommDbContext>(options => options.UseNpgsql(connectionString, npgsql =>
@@ -13,21 +14,6 @@ builder.Services.AddDbContext<IommDbContext>(options => options.UseNpgsql(connec
     npgsql.MapEnum<WorkOrderPriority>("work_order_priority");
     npgsql.MapEnum<WorkOrderStatus>("work_order_status");
 }));
-
-// Testing Purposes
-// using var connection = new NpgsqlConnection(connectionString);
-//
-// connection.Open();
-//
-// using var command = new NpgsqlCommand("SELECT * FROM facility_data",  connection);
-//
-// using var reader = command.ExecuteReader();
-//
-// while(reader.Read())
-// {
-//     Console.WriteLine(reader["name"]);
-// }
-
 
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
@@ -53,19 +39,15 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-app.MapGet("/api/test", () => "Hello from IOMM!");
-app.MapGet("/api/employees", async (IommDbContext db) =>
-{
-    return await db.EmployeeData.ToListAsync();
-});
+app.MapEmployeeEndpoints();
+app.MapEquipmentEndpoints();
+app.MapWorkOrderEndpoints();
+
 app.MapPost("test/workorders", () =>
 {
     return Results.Ok(new { message = "work Order request recieved" });
 });
-app.MapGet("/test/employees/names", async (IommDbContext db) =>
-{
-    return await db.EmployeeData.Select(employee => employee.Name).ToListAsync();
-});
+
 
 app.Run();
 
