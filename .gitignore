@@ -10,3 +10,7 @@ obj/
 # IDE
 .idea/
 .vs/
+
+.env
+.env.*
+!.env.example
