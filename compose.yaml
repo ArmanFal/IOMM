@@ -1,0 +1,41 @@
+services:
+  frontend:
+    image: node:26
+
+    working_dir: /iomm/frontend
+
+    volumes:
+      - ./frontend:/iomm/frontend
+      - /iomm/frontend/node_modules
+      - /iomm/frontend/.angular
+
+    ports:
+      - "127.0.0.1:4200:4200"
+
+    depends_on:
+      - backend
+
+    command: >
+      sh -c "npm ci &&
+      npm start -- --host 0.0.0.0 --poll 1000
+      --proxy-config src/proxy.docker.json"
+      
+  backend:
+    image: mcr.microsoft.com/dotnet/sdk:10.0
+    working_dir: /iomm/backend
+    
+    volumes: 
+      - ./backend/IOMM.api:/iomm/backend
+      - /iomm/backend/bin
+      - /iomm/backend/obj
+      
+    ports:
+      - "127.0.0.1:5120:8080"
+        
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      DOTNET_USE_POLLING_FILE_WATCHER: "1"
+      ConnectionStrings__DefaultConnection: ${DB_CONNECTION:?Missing DB_CONNECTION}
+      
+    command: dotnet watch --non-interactive run --no-launch-profile

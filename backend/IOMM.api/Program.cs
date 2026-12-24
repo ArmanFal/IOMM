@@ -1,12 +1,10 @@
-using Npgsql;
 using Microsoft.EntityFrameworkCore;
 using IOMM.api.Data;
 using IOMM.api.Endpoints;
-using IOMM.api.Models;
 using IOMM.api.Models.Enums;
 
 var builder = WebApplication.CreateBuilder(args);
-var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? "Host=host.docker.internal;Port=5432;Database=IOMM-MainDataBase;Username=postgres;Password=IOMMSTRONGPASSWORD";
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Database connection missing.");
 
 // Later to be moved into ENUM mapping configuration
 builder.Services.AddDbContext<IommDbContext>(options => options.UseNpgsql(connectionString, npgsql =>
@@ -18,6 +16,8 @@ builder.Services.AddDbContext<IommDbContext>(options => options.UseNpgsql(connec
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
 
 builder.Services.AddCors(options =>
 {
@@ -34,24 +34,16 @@ app.UseCors("AngularFrontend");
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
+    app.UseSwagger();
+    app.UseSwaggerUI();
     app.MapOpenApi();
 }
 
 app.UseHttpsRedirection();
 
+// Endpoints
 app.MapEmployeeEndpoints();
 app.MapEquipmentEndpoints();
 app.MapWorkOrderEndpoints();
 
-app.MapPost("test/workorders", () =>
-{
-    return Results.Ok(new { message = "work Order request recieved" });
-});
-
-
 app.Run();
-
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}

@@ -1,0 +1,9 @@
+:host
+{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: azure;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+}

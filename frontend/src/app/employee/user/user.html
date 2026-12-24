@@ -1,0 +1,13 @@
+<div class ="vertical-box">
+  <img src="img_icon.png" class="logo">
+  <h1> Welcome </h1>
+
+  @for (i of dashboardItems(); track i.route)
+  {
+    <button class="btn-dashboard" type="button">
+
+      <span class="icon">{{ i.icon }}</span>
+
+    </button>
+  }
+</div>

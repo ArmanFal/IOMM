@@ -59,11 +59,11 @@ export class App {
   }
 
   // Backend port is http://localhost:5120
-  constructor() {
-    this.http.get('http://localhost:5120/api/test', {
-      responseType: 'text'
-    }).subscribe(response => {
-      console.log(response);
-    });
-  }
+  // constructor() {
+  //   this.http.get('http://localhost:5120/api/test', {
+  //     responseType: 'text'
+  //   }).subscribe(response => {
+  //     console.log(response);
+  //   });
+  // }
 }

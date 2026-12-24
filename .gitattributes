@@ -1,2 +1,6 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+# Environment variables and credentials
+.env
+.env.*
+!.env.example

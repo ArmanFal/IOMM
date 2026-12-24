@@ -1,14 +1,19 @@
-<h1>IOMM - Employee Portal</h1>
+<div>
+<form (submit)="OnLoginAttempt($event, username.value, password.value)">
 
-<form>
+  <img src="img_icon.png" class="logo">
+  <h1>IOMM - Employee Portal</h1>
+
   <label for="username">Username</label>
-  <input id="username" type="text">
+  <input #username id ="username" type = "text">
 
   <label for="password">Password</label>
-  <input id="password" type="password">
+  <input #password id="password" type = "password">
 
-  <button type="submit">Sign in</button>
+  <button type="submit">Login</button>
+  @if (loginFailed)
+  {
+    <span class="error-message">Username or password is wrong</span>
+  }
 </form>
-
-
-<p>login works!</p>
+</div>

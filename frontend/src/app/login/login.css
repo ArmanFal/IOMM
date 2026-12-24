@@ -1,0 +1,42 @@
+:host
+{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+}
+
+.logo
+{
+  width: 120px;
+  height: auto;
+  align-self: center;
+}
+
+.error-message
+{
+  margin-top: 5px;
+  color: #c32424;
+  font-size: 14px;
+  text-align: center;
+}
+
+form{
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  padding: 32px;
+  border-radius: 8px;
+}
+
+input{
+  padding: 12px;
+  margin: 12px 0;
+  border-radius: 8px;
+  border: 1px solid #292929;
+  font-size: 12px;
+}
+
+
+

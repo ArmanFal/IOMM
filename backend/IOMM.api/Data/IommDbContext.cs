@@ -17,7 +17,6 @@ namespace IOMM.api.Data
         public virtual DbSet<FacilityDatum> FacilityData { get; set; }
 
         public virtual DbSet<FacilityEquipmentDatum> FacilityEquipmentData { get; set; }
-
         public virtual DbSet<WorkOrderDatum> WorkOrderData { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
